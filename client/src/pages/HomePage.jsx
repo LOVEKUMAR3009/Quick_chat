@@ -14,8 +14,12 @@ const HomePage = () => {
       }`}>
         <SideBar selectedUser={selectedUser} setSelectedUser={setSelectedUser}/>
         <ChatContainer selectedUser={selectedUser} setSelectedUser={setSelectedUser}/>
-        
-        <RightSideBar selectedUser={selectedUser} setSelectedUser={setSelectedUser}/>
+        {selectedUser && (
+          <RightSideBar
+            selectedUser={selectedUser}
+            setSelectedUser={setSelectedUser}
+          />
+        )}
       </div>
     </div>
   )
