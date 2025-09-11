@@ -33,7 +33,7 @@ quick-chat/
 
 ⚙️ Installation
 1. Clone the repository
-git clone https://github.com/your-username/quick-chat.git
+git clone https://github.com/LOVEKUMAR3009/Quick_chat.git
 cd quick-chat
 
 2. Install dependencies
@@ -52,7 +52,8 @@ npm start
 
 Start frontend
 cd client
-npm start
+npm run dev
+
 
 
 The app will be running at:
@@ -61,20 +62,4 @@ Frontend: http://localhost:3000
 
 Backend: http://localhost:5000
 
-📸 Screenshots
 
-(Add screenshots/gifs of your app UI here)
-
-🌐 Deployment
-
-Frontend can be deployed on Vercel / Netlify.
-
-Backend can be deployed on Render / Railway / Heroku.
-
-🤝 Contributing
-
-Contributions are welcome! Feel free to open issues and pull requests.
-
-📜 License
-
-This project is licensed under the MIT License.

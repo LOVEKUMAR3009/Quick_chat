@@ -59,8 +59,13 @@ app.use('/api/auth',userRouter)
 app.use('/api/messages',messageRouter)
 await connectDb();
 
+if(process.env.NODE_ENV !=production){
 
-const PORT = process.env.PORT || 5000;
-server.listen(PORT,()=>{
-    console.log("server is running on Port:"+PORT)
-})
+    const PORT = process.env.PORT || 5000;
+    server.listen(PORT,()=>{
+        console.log("server is running on Port:"+PORT)
+    })
+}
+
+// export server for vercel
+export default server;
