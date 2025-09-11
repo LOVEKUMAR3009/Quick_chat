@@ -1,27 +1,25 @@
-import { createContext, useEffect,useState } from "react";
-import axios from "axios";
+import { createContext, useEffect,useState ,useContext} from "react";
+import axios from '../src/lib/axiosConfig'
 import toast from "react-hot-toast";
 import io from "socket.io-client";
 import { useNavigate } from "react-router-dom";
 import { useCallback } from "react";
 
-const backendUrl = import.meta.env.VITE_BACKEND_URL;
-axios.defaults.baseURL = backendUrl;
 export const AuthContext = createContext();
 export const AuthProvider = ({ children }) => {
+    const backendUrl = import.meta.env.VITE_BACKEND_URL 
 
     const[token,setToken] = useState(localStorage.getItem("token"));
     const[authUser,setAuthUser] = useState(null);
-    const[onlineUser,setOnlineUser] = useState([]);
+    const[onlineUsers,setOnlineUsers] = useState([]);
     const[socket,setSocket] = useState(null);
     // Check if user is authenticated and if so,set the  user and connect the sockt
     useEffect (()=>{
         const token = localStorage.getItem("token");
          console.log("Startup: token =", token);
         if(token){
-            axios.defaults.headers.common["token"] = token;
+            // axios.defaults.headers.common["token"] = token;
             checkAuth();
-
         }
     },[])
 
@@ -45,7 +43,7 @@ export const AuthProvider = ({ children }) => {
             if(data.success){
                 setAuthUser(data.user);
                 connectSocket(data.user);
-                axios.defaults.headers.common["token"] = data.token;
+                // axios.defaults.headers.common["token"] = data.token;
                 setToken(data.token);
                 localStorage.setItem("token",data.token);
                 toast.success(data.message)
@@ -64,8 +62,8 @@ export const AuthProvider = ({ children }) => {
         localStorage.removeItem("token");
         setToken(null);
         setAuthUser(null)
-        setOnlineUser([]);
-        axios.defaults.headers.common["token"] = null;
+        setOnlineUsers([]);
+        // axios.defaults.headers.common["token"] = null;
         toast.success("logged out successfully")
         socket.disconnect();
 
@@ -80,7 +78,6 @@ export const AuthProvider = ({ children }) => {
                 setAuthUser(data.user);
                 toast.success("profile updated successfully")
             }
-
         }catch(error){
             toast.error(error.message)
         }
@@ -99,7 +96,7 @@ export const AuthProvider = ({ children }) => {
             newSocket.connect();
             setSocket(newSocket);
             newSocket.on("getOnlineUsers",(userIds)=>{
-                setOnlineUser(userIds);
+                setOnlineUsers(userIds);
             })
         }catch(error){
 
@@ -108,9 +105,8 @@ export const AuthProvider = ({ children }) => {
 
 
     const value = {
-        axios,
         token,
-        onlineUser,
+        onlineUsers,
         authUser,
         socket,
         login,
@@ -122,4 +118,8 @@ export const AuthProvider = ({ children }) => {
             {children}
         </AuthContext.Provider>
     )
+}
+
+export function useAuthContext(){
+    return useContext(AuthContext);
 }
